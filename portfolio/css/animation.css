@@ -1,0 +1,244 @@
+/* =============================================
+   PORTFOLIO — ANIMATION STYLESHEET
+   Scroll reveals, transitions, micro-interactions
+   ============================================= */
+
+/* ---------- REVEAL BASE STATES ---------- */
+.reveal-up,
+.reveal-left,
+.reveal-right {
+  opacity: 0;
+  transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal-up {
+  transform: translateY(32px);
+}
+
+.reveal-left {
+  transform: translateX(-32px);
+}
+
+.reveal-right {
+  transform: translateX(32px);
+}
+
+/* ---------- REVEALED STATE ---------- */
+.reveal-up.visible,
+.reveal-left.visible,
+.reveal-right.visible {
+  opacity: 1;
+  transform: translate(0);
+}
+
+/* ---------- DELAY UTILITIES ---------- */
+.delay-1 { transition-delay: 0.1s; }
+.delay-2 { transition-delay: 0.2s; }
+.delay-3 { transition-delay: 0.3s; }
+.delay-4 { transition-delay: 0.45s; }
+.delay-5 { transition-delay: 0.6s; }
+
+/* ---------- HERO TITLE GLOW ON LOAD ---------- */
+@keyframes hero-glow-in {
+  from {
+    text-shadow: none;
+  }
+  to {
+    text-shadow: 0 0 60px rgba(59, 130, 246, 0.15);
+  }
+}
+
+.hero-title .highlight {
+  animation: hero-glow-in 1.5s ease-out 0.8s both;
+}
+
+/* ---------- NAVBAR LINK UNDERLINE ---------- */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: 14px;
+  right: 14px;
+  height: 1.5px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.25s ease;
+  border-radius: 99px;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* ---------- SKILL CARD — ICON FLOAT ---------- */
+.skill-card:hover .skill-icon-wrap {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* ---------- PROJECT CARD — IMAGE ZOOM ---------- */
+.project-img-placeholder {
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.project-card:hover .project-img-placeholder {
+  transform: scale(1.08);
+}
+
+/* ---------- TIMELINE DOT PULSE ---------- */
+@keyframes dot-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.5); }
+  70%  { box-shadow: 0 0 0 8px rgba(59, 130, 246, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+}
+
+.timeline-dot {
+  animation: dot-pulse 2.5s infinite;
+}
+
+/* ---------- BUTTON RIPPLE ---------- */
+.btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.5s ease, height 0.5s ease, opacity 0.5s ease;
+  opacity: 0;
+}
+
+.btn:active::after {
+  width: 250px;
+  height: 250px;
+  opacity: 0;
+  transition: 0s;
+}
+
+/* ---------- CONTACT FORM — SUBMIT SPIN ---------- */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.btn-loading {
+  pointer-events: none;
+  opacity: 0.7;
+  position: relative;
+}
+
+.btn-loading::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+/* ---------- HERO SCROLL LINE GRADIENT ---------- */
+@keyframes scroll-gradient {
+  0%   { opacity: 0.4; transform: scaleY(1);   }
+  50%  { opacity: 1;   transform: scaleY(1.15); }
+  100% { opacity: 0.4; transform: scaleY(1);   }
+}
+
+.scroll-line {
+  animation: scroll-gradient 2.2s ease-in-out infinite;
+}
+
+/* ---------- SECTION LABEL SHIMMER ---------- */
+@keyframes label-shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.section-label {
+  background-image: linear-gradient(
+    90deg,
+    var(--accent-light) 0%,
+    #93c5fd 40%,
+    var(--accent-light) 80%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: label-shimmer 4s linear infinite;
+}
+
+/* ---------- CONTACT ICON HOVER ---------- */
+.contact-item:hover .contact-icon-wrap {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: var(--accent);
+  transform: scale(1.08);
+  transition: all 0.25s ease;
+}
+
+/* ---------- FOOTER HIGHLIGHT PULSE ---------- */
+@keyframes name-glow {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.75; }
+}
+
+.footer-text .highlight {
+  animation: name-glow 3s ease-in-out infinite;
+}
+
+/* ---------- FORM INPUT FOCUS GLOW ---------- */
+.form-input {
+  position: relative;
+}
+
+@keyframes input-glow {
+  from { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.2); }
+  to   { box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.08); }
+}
+
+.form-input:focus {
+  animation: input-glow 0.3s ease forwards;
+}
+
+/* ---------- GRID BACKGROUND FADE ---------- */
+.hero-bg-grid {
+  animation: grid-fade 1.5s ease-out both;
+}
+
+@keyframes grid-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ---------- REDUCED MOTION — SAFETY ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .reveal-up,
+  .reveal-left,
+  .reveal-right {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .timeline-dot {
+    animation: none;
+  }
+  .section-label {
+    animation: none;
+  }
+}
